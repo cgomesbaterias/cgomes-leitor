@@ -631,7 +631,7 @@ input[readonly] {
 
 <div class="subtitulo">
 Sistema de vendas
-<br><small>Versão 1.0.0</small>
+<br><small>Versão RC3 - homologação</small>
 </div>
 
 
@@ -4185,7 +4185,7 @@ function exibirRelatorio(resultado) {
     const totais = resultado.totais;
     const vendas = resultado.vendas || [];
     ultimoRelatorioVendas = resultado;
-    document.getElementById("botaoExportarBling").classList.toggle("oculto", !vendas.length);
+    document.getElementById("botaoExportarBling").classList.toggle("oculto", !vendas.length || !usuarioAtual || usuarioAtual.perfil !== "LOJA");
     const acessoTotal = resultado.acesso && resultado.acesso.acessoTotal;
     const descricaoAcesso = acessoTotal
         ? " Exibindo todas as vendas."
@@ -4320,6 +4320,7 @@ function abrirComprovanteRelatorio_(indiceVenda) {
 }
 
 function baixarPlanilhaBling() {
+    if (!usuarioAtual || usuarioAtual.perfil !== "LOJA") { alert("Exportação permitida somente ao perfil LOJA."); return; }
     if (!ultimoRelatorioVendas || !(ultimoRelatorioVendas.vendas || []).length) {
         alert("Consulte primeiro as vendas que deseja exportar.");
         return;
@@ -4480,7 +4481,7 @@ function gerarPlanilhaBling_(resultadoNumeracao) {
     });
 
     if (linhas.length === 1) {
-        alert("As vendas consultadas não possuem itens disponíveis para exportação.");
+        alert("Não há vendas elegíveis para exportação. Confira os status RC3, reservas e itens.");
         return;
     }
 
@@ -4540,8 +4541,8 @@ function gerarPlanilhaBling_(resultadoNumeracao) {
         avisos.push(
             vendasIgnoradas +
             (vendasIgnoradas === 1
-                ? " venda anterior a 01/10/2026 estava sem número e foi desconsiderada"
-                : " vendas anteriores a 01/10/2026 estavam sem número e foram desconsideradas")
+                ? " venda excluída por proteção RC3 ou corte histórico"
+                : " vendas excluídas por proteção RC3 ou corte histórico")
         );
     }
     const faixaNova = resultadoNumeracao && resultadoNumeracao.primeiroNovo !== null
