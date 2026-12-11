@@ -1,4 +1,4 @@
-const CACHE_CGOMES = "cgomes-vendas-rc3-h1";
+const CACHE_CGOMES = "cgomes-vendas-rc3-h2";
 const ARQUIVOS_INICIAIS = [
   "./",
   "./index.html",

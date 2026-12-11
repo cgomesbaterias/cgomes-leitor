@@ -631,7 +631,7 @@ input[readonly] {
 
 <div class="subtitulo">
 Sistema de vendas
-<br><small>Versão RC3 - homologação</small>
+<br><small>Versão RC3 H2 - homologação</small>
 </div>
 
 
@@ -775,7 +775,7 @@ Sistema de vendas
     <p>Leia o código de barras ou digite o código, confira o preço e a quantidade e adicione o produto. O preço precisa ser maior que zero. A LOJA pode escolher qualquer usuário ativo como responsável pela venda/comissão e qualquer usuário ativo como responsável pelo frete, inclusive a mesma pessoa nas duas funções. Comissão e frete são opcionais e independentes. AUXILIAR, VENDEDOR e ENTREGADOR mantêm as regras próprias de seus perfis.</p>
 
     <h3>3. Pagamento</h3>
-    <p>É possível combinar PROPIG, REDE, PIX, DINHEIRO, BOLETO, PERMUTA e FIADO. A soma precisa corresponder exatamente ao total da venda. No FIADO, informe cliente e vencimento. No BOLETO, informe o cliente; o vencimento é opcional. FIADO e BOLETO entram no controle de pendências para baixa posterior. Na PERMUTA, informe o cliente e uma observação que identifique o bem ou o acordo.</p>
+    <p>É possível combinar PROPIG, REDE, PIX, DINHEIRO, BOLETO, PERMUTA e FIADO. A soma precisa corresponder exatamente ao total da venda. No FIADO, informe o cliente; se não informar vencimento, será aplicado o prazo de 30 dias. No BOLETO, informe o cliente; o vencimento em branco usa o prazo de 30 dias. FIADO e BOLETO entram no controle de pendências para baixa posterior. Na PERMUTA, informe o cliente e uma observação que identifique o bem ou o acordo.</p>
 
     <h3>4. Documento fiscal e comprovante</h3>
     <p>Marque “Cliente deseja documento fiscal” somente quando necessário. Nome e CPF/CNPJ são obrigatórios; endereço, e-mail e celular são opcionais. Depois da gravação, o comprovante não fiscal pode ser gerado, impresso ou compartilhado.</p>
@@ -1443,7 +1443,7 @@ Sistema de vendas
     <div id="camposDetalhesFiado" class="oculto">
 
         <div class="campo">
-            <label for="vencimentoFiado">Data de vencimento</label>
+            <label for="vencimentoFiado">Data de vencimento (em branco: 30 dias)</label>
             <input id="vencimentoFiado" type="date">
         </div>
 
@@ -4756,8 +4756,8 @@ function alterarFormaPagamento() {
 
         detalhesFiado.classList.remove("oculto");
         document.querySelector("label[for='vencimentoFiado']").textContent = forma === "FIADO"
-            ? "Data de vencimento"
-            : "Data de vencimento (opcional)";
+            ? "Data de vencimento (em branco: 30 dias)"
+            : "Data de vencimento (em branco: 30 dias)";
 
 
         return;
@@ -5004,10 +5004,7 @@ if (
             .getElementById("vencimentoFiado")
             .value;
 
-        if (forma === "FIADO" && !vencimento) {
-            alert("Informe a data de vencimento do FIADO.");
-            return;
-        }
+
 
     }
 
